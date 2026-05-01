@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="version" content="know-myself-inc-v3-final">
+    <script>
+        console.log("KNOW MYSELF INC. v3 - DEPLOYED");
+        document.addEventListener("DOMContentLoaded", function() {
+            if (!document.querySelector('.logo') || !document.querySelector('.logo').textContent.includes('KNOW MYSELF')) {
+                document.body.innerHTML = '<h1 style="color:red;text-align:center;margin-top:50px;">DEPLOYMENT ERROR: Wrong site loaded. Please clear cache and redeploy.</h1>';
+            }
+        });
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Know Myself Inc. | The Deepest Occult System on Earth</title>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --deep-purple: #1a0a2e;
+            --mystic-purple: #2d1b4e;
+            --lavender: #9b7cb6;
+            --cream: #f5f0e8;
+            --dark-text: #1a1a2e;
+            --accent: #c9a227;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--deep-purple);
+            color: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Starfield background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 10, 46, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--lavender);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--lavender);
+            margin-bottom: 2rem;
+        }
+
+        .motto {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--gold);
+            margin-bottom: 3rem;
+            border-left: 3px solid var(--gold);
+            padding-left: 1.5rem;
+            text-align: left;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: 2px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn:hover {
+            background: var(--gold);
+            color: var(--deep-purple);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--deep-purple);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--lavender);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Calculator Section */
+        .calculator {
+            background: var(--mystic-purple);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 0.8rem;
+            background: rgba(26, 10, 46, 0.8);
+            border: 1px solid var(--lavender);
+            color: var(--cream);
+            font-size: 1rem;
+            border-radius: 5px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Results Display */
+        .results {
+            display: none;
+            margin-top: 3rem;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .results.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-card {
+            background: rgba(26, 10, 46, 0.9);
+            border: 1px solid var(--gold);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .result-card h3 {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 0.5rem;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .result-item {
+            background: rgba(45, 27, 78, 0.6);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .result-item h4 {
+            color: var(--lavender);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .result-item p {
+            color: var(--cream);
+            font-size: 0.95rem;
+        }
+
+        .highlight {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--mystic-purple);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 2.5rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--lavender));
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+        }
+
+        .service-card h3 {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-price {
+            font-size: 2rem;
+            color: var(--cream);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--lavender);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            color: var(--cream);
+            font-size: 0.95rem;
+        }
+
+        .service-features li::before {
+            content: '✦';
+            color: var(--gold);
+            margin-right: 0.5rem;
+        }
+
+        .paypal-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 1rem;
+            background: #0070ba;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .paypal-btn:hover {
+            background: #005ea6;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(45, 27, 78, 0.5);
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h3 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .feature-item p {
+            color: var(--lavender);
+            font-size: 0.95rem;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .comparison-table th {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .comparison-table td {
+            color: var(--cream);
+        }
+
+        .check {
+            color: #4ade80;
+            font-size: 1.2rem;
+        }
+
+        .cross {
+            color: #ef4444;
+            font-size: 1.2rem;
+        }
+
+        .us {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Contact Section */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 10, 46, 0.95);
+            border-top: 1px solid var(--gold);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-motto {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .footer-email {
+            color: var(--lavender);
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--gold);
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            color: var(--lavender);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .motto {
+                font-size: 1.3rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .services-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: none;
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(212, 175, 55, 0.3);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        .spinner.active {
+            display: block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--deep-purple);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Starfield -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">KNOW MYSELF <span>INC.</span></a>
+            <ul class="nav-links">
+                <li><a href="#calculator">Calculator</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#compare">Why Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>The Deepest Occult System on Earth</h1>
+            <p class="subtitle">Astrology · Numerology · Human Design · Gene Keys · I Ching · Tarot</p>
+            <div class="motto">
+                "Know yourself & be yourself properly!"
+            </div>
+            <p style="margin-bottom: 2rem; color: var(--lavender);">
+                20 integrated metaphysical systems. More comprehensive than The Pattern or Co-Star.
+                Your complete blueprint for identity, purpose, timing, and transformation.
+            </p>
+            <div class="cta-buttons">
+                <a href="#calculator" class="btn btn-primary">Calculate Your Chart</a>
+                <a href="#services" class="btn">Book a Reading</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator">
+        <div class="container">
+            <h2 class="section-title">Universal Calculator</h2>
+            <p class="section-subtitle">Enter your birth data. Get 20 systems analyzed instantly.</p>
+
+            <div class="calculator">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="fullName" placeholder="Your full birth name">
+                    </div>
+                    <div class="form-group">
+                        <label>Birth Date</label>
+                        <input type="date" id="birthDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Birth Time</label>
+                        <input type="time" id="birthTime">
+                    </div>
+                    <div class="form-group">
+                        <label>Birth Place</label>
+                        <input type="text" id="birthPlace" placeholder="City, State, Country">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="calculateChart()" style="width: 100%;">
+                    ✦ Calculate Complete Profile ✦
+                </button>
+                <div class="spinner" id="spinner"></div>
+            </div>
+
+            <!-- Results -->
+            <div class="results" id="results">
+                <!-- Numerology Results -->
+                <div class="result-card">
+                    <h3>🔢 Numerology Profile</h3>
+                    <div class="result-grid" id="numerologyResults"></div>
+                </div>
+
+                <!-- Astrology Results -->
+                <div class="result-card">
+                    <h3>✨ Astrology Triad System</h3>
+                    <div class="result-grid" id="astrologyResults"></div>
+                </div>
+
+                <!-- Human Design -->
+                <div class="result-card">
+                    <h3>🧠 Human Design</h3>
+                    <div class="result-grid" id="humanDesignResults"></div>
+                </div>
+
+                <!-- Cross-System Synthesis -->
+                <div class="result-card">
+                    <h3>🔮 Cross-System Synthesis</h3>
+                    <div id="synthesisResults"></div>
+                </div>
+
+                <!-- Daily Guidance -->
+                <div class="result-card">
+                    <h3>🌙 Today's Guidance</h3>
+                    <div id="dailyGuidance"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" style="background: var(--mystic-purple);">
+        <div class="container">
+            <h2 class="section-title">Sacred Services</h2>
+            <p class="section-subtitle">Personal readings by Tango Lee. Delivered with precision and depth.</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Full Pattern Reading</h3>
+                    <div class="service-price">$150</div>
+                    <p>The complete blueprint: identity, purpose, strengths, weaknesses, timing, inner/outer patterns, and life direction.</p>
+                    <ul class="service-features">
+                        <li>Deep natal pattern breakdown</li>
+                        <li>Life purpose and repeated loops</li>
+                        <li>Actionable guidance, not vague talk</li>
+                        <li>All 20 systems cross-referenced</li>
+                    </ul>
+                    <a href="https://www.paypal.com/paypalme/knowmyselfinc/150" target="_blank" class="paypal-btn">Pay with PayPal</a>
+                </div>
+
+                <div class="service-card">
+                    <h3>Triune Reading</h3>
+                    <div class="service-price">$75</div>
+                    <p>Your Sun, Moon, and Rising decoded as a three-part operating system: identity, emotional current, and outer expression.</p>
+                    <ul class="service-features">
+                        <li>Core self, inner needs, outer signal</li>
+                        <li>Programs, triggers, motives, traps</li>
+                        <li>Know yourself and move properly</li>
+                        <li>Triad activation mapping</li>
+                    </ul>
+                    <a href="https://www.paypal.com/paypalme/knowmyselfinc/75" target="_blank" class="paypal-btn">Pay with PayPal</a>
+                </div>
+
+                <div class="service-card">
+                    <h3>Compatibility Reading</h3>
+                    <div class="service-price">$100</div>
+                    <p>A relationship pattern comparison for love, friendship, family, business, or personal connection.</p>
+                    <ul class="service-features">
+                        <li>Attraction and friction points</li>
+                        <li>Emotional and communication patterns</li>
+                        <li>What strengthens or drains the bond</li>
+                        <li>Synastry matrix analysis</li>
+                    </ul>
+                    <a href="https://www.paypal.com/paypalme/knowmyselfinc/100" target="_blank" class="paypal-btn">Pay with PayPal</a>
+                </div>
+
+                <div class="service-card">
+                    <h3>Financial Reading</h3>
+                    <div class="service-price">$100</div>
+                    <p>Your money pattern: how you attract, hold, block, spend, value, and build wealth through your chart and numbers.</p>
+                    <ul class="service-features">
+                        <li>Money behavior and value system</li>
+                        <li>Wealth timing and financial pressure points</li>
+                        <li>Blocks, discipline, leverage, and opportunity</li>
+                        <li>Arabic Parts fortune mapping</li>
+                    </ul>
+                    <a href="https://www.paypal.com/paypalme/knowmyselfinc/100" target="_blank" class="paypal-btn">Pay with PayPal</a>
+                </div>
+
+                <div class="service-card">
+                    <h3>Predictive Reading</h3>
+                    <div class="service-price">$100</div>
+                    <p>Timing, cycles, and upcoming pressure/opportunity windows so you can move with rhythm instead of reaction.</p>
+                    <ul class="service-features">
+                        <li>Current themes and future cycles</li>
+                        <li>Opportunity windows and caution zones</li>
+                        <li>Practical direction for your next moves</li>
+                        <li>Transit and progression analysis</li>
+                    </ul>
+                    <a href="https://www.paypal.com/paypalme/knowmyselfinc/100" target="_blank" class="paypal-btn">Pay with PayPal</a>
+                </div>
+
+                <div class="service-card">
+                    <h3>Medical / Body Reading</h3>
+                    <div class="service-price">$75</div>
+                    <p>A symbolic body-pattern reading using astrology and numerology to map stress, tendencies, and energetic focus areas.</p>
+                    <ul class="service-features">
+                        <li>Body correspondences and energetic themes</li>
+                        <li>Stress patterns and self-awareness points</li>
+                        <li>For insight only — not medical diagnosis</li>
+                        <li>Rising sign medical astrology focus</li>
+                    </ul>
+                    <a href="https://www.paypal.com/paypalme/knowmyselfinc/75" target="_blank" class="paypal-btn">Pay with PayPal</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">20 Integrated Systems</h2>
+            <p class="section-subtitle">No other platform combines this depth. Not The Pattern. Not Co-Star. No one.</p>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">✨</div>
+                    <h3>Triad Activation</h3>
+                    <p>Your Sun doesn't just sit in a house. It simultaneously activates 3 houses. Proprietary system found nowhere else.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">💎</div>
+                    <h3>Essential Dignities</h3>
+                    <p>Scored rulership, exaltation, detriment, and fall. Jupiter in Aries isn't just "in Aries" — it's in detriment (2/5).</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Fixed Stars</h3>
+                    <p>24 royal stars checked with 1° orb. Regulus conjunct your Sun? You carry royalty. Algol? Intense transformation.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🌀</div>
+                    <h3>Decanates</h3>
+                    <p>10° subdivisions for sub-ruler precision. Your 25° Pisces Sun is in the Neptune decan, not just Pisces.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🔮</div>
+                    <h3>Arabic Parts</h3>
+                    <p>Part of Fortune, Spirit, Eros, and 9 more mapped to your chart. Soul purpose through ancient formulae.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Human Design</h3>
+                    <p>Type, Strategy, Authority, Profile, Channels, Gates. Your energetic blueprint for decision-making.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">💜</div>
+                    <h3>Gene Keys</h3>
+                    <p>64 gates with Shadow, Gift, and Siddhi expressions. Transform your lowest frequencies into highest potential.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">☯️</div>
+                    <h3>I Ching</h3>
+                    <p>64 hexagrams mapped to Human Design gates. The oldest divination system meets modern genetics.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🔢</div>
+                    <h3>Complete Numerology</h3>
+                    <p>Life Path, Expression, Soul Urge, Personality, Destiny, Maturity, Challenges, Pinnacles, Karmic Lessons.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🃏</div>
+                    <h3>Tarot Correspondences</h3>
+                    <p>Major Arcana mapped to planets and signs. Your Pisces Sun is The Moon. Your Scorpio Rising is Death.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🏥</div>
+                    <h3>Medical Astrology</h3>
+                    <p>Body part correspondences by Rising sign. Stress patterns. Energetic vulnerabilities. Preventive awareness.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">💫</div>
+                    <h3>Cross-System Synthesis</h3>
+                    <p>The secret sauce. Your Life Path 8 + Generator type + Pisces Sun = a specific, actionable identity map.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="compare" style="background: var(--mystic-purple);">
+        <div class="container">
+            <h2 class="section-title">Why We're Deeper</h2>
+            <p class="section-subtitle">Side-by-side with the biggest names in the game.</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>The Pattern</th>
+                        <th>Co-Star</th>
+                        <th class="us">Know Myself Inc.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Triad Activation</td>
+                        <td><span class="cross">✗</span></td>
+                        <td><span class="cross">✗</span></td>
+                        <td class="us"><span class="check">✓</span> PROPRIETARY</td>
+                    </tr>
+                    <tr>
+                        <td>Essential Dignities</td>
+                        <td><span class="cross">✗</span></td>
+                        <td><span class="cross">✗</span></td>
+                        <td class="us"><span class="check">✓</span> SCORED</td>
+                    </tr>
+                    <tr>
+                        <td>Fixed Stars (24)</td>
+                        <td><span class="cross">✗</span></td>
+                        <td><span class="cross">✗</span></td>
+                        <td class="us"><span class="check">✓</span> ORB-SPECIFIC</td>
+                    </tr>
+                    <tr>
+                        <td>Decanates</td>
+                        <td><span class="cross">✗</span></td>
+                        <td><span class="cross">✗</span></td>
+                        <td class="us"><span class="check">✓</span> 10° PRECISION</td>
+                    </tr>
+                    <tr>
+                        <td>Arabic Parts</td>
+                        <td><span class="cross">✗</span></td>
+                        <td><span class="cross">✗</span></td>
+                        <td class="us"><span class="check">✓</span> 12 MAPPED</td>
+                    </tr>
+                    <tr>
+                        <td>Human Design</td>
+                        <td><span class="cross">✗</span></td>
+                        <td><span class="cross">✗</span></td>
+                        <td class="us"><span class="check">✓</span> FULL PROFILE</td>
+                    </tr>
+                    <tr>
+                        <td>Gene Keys</td>
+                        <td><span class="cross">✗</span></td>
+                        <td><span class="cross">✗</span></td>
+                        <td class="us"><span class="check">✓</span> 64 GATES</td>
+                    </tr>
+                    <tr>
+                        <td>I Ching</td>
+                        <td><span class="cross">✗</span></td>
+                        <td><span class="cross">✗</span></td>
+                        <td class="us"><span class="check">✓</span> 64 HEXAGRAMS</td>
+                    </tr>
+                    <tr>
+                        <td>Karmic Lessons</td>
+                        <td><span class="cross">✗</span></td>
+                        <td><span class="cross">✗</span></td>
+                        <td class="us"><span class="check">✓</span> NAME ANALYSIS</td>
+                    </tr>
+                    <tr>
+                        <td>Challenge Numbers</td>
+                        <td><span class="cross">✗</span></td>
+                        <td><span class="cross">✗</span></td>
+                        <td class="us"><span class="check">✓</span> 4 STAGES</td>
+                    </tr>
+                    <tr>
+                        <td>Medical Astrology</td>
+                        <td><span class="cross">✗</span></td>
+                        <td><span class="cross">✗</span></td>
+                        <td class="us"><span class="check">✓</span> RISING FOCUS</td>
+                    </tr>
+                    <tr>
+                        <td>Cross-System Synthesis</td>
+                        <td><span class="cross">✗</span></td>
+                        <td><span class="cross">✗</span></td>
+                        <td class="us"><span class="check">✓</span> SECRET SAUCE</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Begin Your Journey</h2>
+            <p class="section-subtitle">After payment, email your birth details and focus question.</p>
+
+            <div class="contact-form">
+                <div class="result-card">
+                    <h3>How It Works</h3>
+                    <div style="margin-bottom: 2rem;">
+                        <p style="margin-bottom: 1rem;"><strong style="color: var(--gold);">Step 1:</strong> Choose your reading above and pay via PayPal.</p>
+                        <p style="margin-bottom: 1rem;"><strong style="color: var(--gold);">Step 2:</strong> Email the following to <strong style="color: var(--gold);">tangolee20@gmail.com</strong>:</p>
+                        <ul style="list-style: none; margin-left: 1rem; color: var(--lavender);">
+                            <li>✦ Full name</li>
+                            <li>✦ Date of birth</li>
+                            <li>✦ Exact time of birth (if available)</li>
+                            <li>✦ Place of birth — city, state, country</li>
+                            <li>✦ Which reading you paid for</li>
+                            <li>✦ Your main question, concern, or focus area</li>
+                        </ul>
+                        <p style="margin-top: 1rem;"><strong style="color: var(--gold);">Step 3:</strong> Receive your personalized reading within the delivery timeframe.</p>
+                    </div>
+
+                    <h3>Quick Message</h3>
+                    <form onsubmit="sendMessage(event)">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" id="contactName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Email</label>
+                            <input type="email" id="contactEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea id="contactMessage" placeholder="Your question or message..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                    <p id="contactStatus" style="margin-top: 1rem; text-align: center; color: var(--gold);"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-motto">"Know yourself & be yourself properly!"</div>
+            <div class="footer-email">
+                <p>Presented by Tango Lee</p>
+                <p><a href="mailto:tangolee20@gmail.com" style="color: var(--gold); text-decoration: none;">tangolee20@gmail.com</a></p>
+            </div>
+            <div class="social-links">
+                <a href="#" title="Instagram">📸</a>
+                <a href="#" title="Twitter">🐦</a>
+                <a href="#" title="TikTok">🎧</a>
+                <a href="#" title="YouTube">📹</a>
+            </div>
+            <div class="copyright">
+                <p>© 2026 Know Myself Inc. All rights reserved.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">Medical readings are for insight only and not a substitute for professional medical advice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Create starfield
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        createStars();
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Numerology calculation
+        function reduceNumber(num, masterNumbers = true) {
+            if (masterNumbers && [11, 22, 33].includes(num)) return num;
+            while (num > 9) {
+                num = String(num).split('').reduce((a, b) => a + parseInt(b), 0);
+            }
+            return num;
+        }
+
+        function calculateLifePath(dateStr) {
+            const date = new Date(dateStr);
+            const month = reduceNumber(date.getMonth() + 1);
+            const day = reduceNumber(date.getDate());
+            const year = reduceNumber(date.getFullYear());
+            const total = month + day + year;
+            let lp = reduceNumber(total);
+            if ([11, 22, 33].includes(total)) lp = total;
+            return lp;
+        }
+
+        function calculateExpression(name) {
+            const map = {A:1,J:1,S:1,B:2,K:2,T:2,C:3,L:3,U:3,D:4,M:4,V:4,E:5,N:5,W:5,F:6,O:6,X:6,G:7,P:7,Y:7,H:8,Q:8,Z:8,I:9,R:9};
+            const total = name.toUpperCase().split('').filter(c => /[A-Z]/.test(c)).reduce((sum, c) => sum + (map[c] || 0), 0);
+            return reduceNumber(total);
+        }
+
+        function calculateSoulUrge(name) {
+            const vowels = 'AEIOU';
+            const map = {A:1,J:1,S:1,B:2,K:2,T:2,C:3,L:3,U:3,D:4,M:4,V:4,E:5,N:5,W:5,F:6,O:6,X:6,G:7,P:7,Y:7,H:8,Q:8,Z:8,I:9,R:9};
+            const total = name.toUpperCase().split('').filter(c => vowels.includes(c)).reduce((sum, c) => sum + (map[c] || 0), 0);
+            return reduceNumber(total);
+        }
+
+        function calculatePersonality(name) {
+            const consonants = 'BCDFGHJKLMNPQRSTVWXYZ';
+            const map = {A:1,J:1,S:1,B:2,K:2,T:2,C:3,L:3,U:3,D:4,M:4,V:4,E:5,N:5,W:5,F:6,O:6,X:6,G:7,P:7,Y:7,H:8,Q:8,Z:8,I:9,R:9};
+            const total = name.toUpperCase().split('').filter(c => consonants.includes(c)).reduce((sum, c) => sum + (map[c] || 0), 0);
+            return reduceNumber(total);
+        }
+
+        const meanings = {
+            1: "The Leader - Independent, innovative, pioneering",
+            2: "The Mediator - Cooperative, intuitive, diplomatic",
+            3: "The Communicator - Creative, expressive, social",
+            4: "The Builder - Practical, disciplined, reliable",
+            5: "The Freedom Seeker - Adventurous, versatile, dynamic",
+            6: "The Nurturer - Responsible, loving, harmonious",
+            7: "The Seeker - Analytical, spiritual, contemplative",
+            8: "The Powerhouse - Ambitious, authoritative, prosperous",
+            9: "The Humanitarian - Compassionate, wise, universal",
+            11: "The Intuitive Master - Illuminated, visionary, sensitive",
+            22: "The Master Builder - Practical idealist, large-scale achiever",
+            33: "The Master Teacher - Christ consciousness, ultimate service"
+        };
+
+        // Astrology triads
+        const triads = {
+            'Pisces': [1, 3, 5], 'Aries': [2, 4, 6], 'Taurus': [3, 5, 7],
+            'Gemini': [4, 6, 8], 'Cancer': [5, 7, 9], 'Leo': [6, 8, 10],
+            'Virgo': [7, 9, 11], 'Libra': [8, 10, 12], 'Scorpio': [9, 11, 1],
+            'Sagittarius': [10, 12, 2], 'Capricorn': [11, 1, 3], 'Aquarius': [12, 2, 4]
+        };
+
+        const houseThemes = {
+            1: "Identity, Appearance, Self", 2: "Resources, Values, Self-Worth",
+            3: "Communication, Siblings, Daily Mind", 4: "Home, Roots, Emotional Foundation",
+            5: "Creativity, Romance, Self-Expression", 6: "Service, Health, Daily Routine",
+            7: "Partnerships, Contracts, Others", 8: "Transformation, Shared Resources, Death/Rebirth",
+            9: "Philosophy, Travel, Higher Learning", 10: "Career, Public Image, Authority",
+            11: "Groups, Friends, Future Vision", 12: "Hidden, Spirituality, Unconscious"
+        };
+
+        // Main calculation function
+        function calculateChart() {
+            const fullName = document.getElementById('fullName').value;
+            const birthDate = document.getElementById('birthDate').value;
+            const birthTime = document.getElementById('birthTime').value;
+            const birthPlace = document.getElementById('birthPlace').value;
+
+            if (!fullName || !birthDate) {
+                alert('Please enter your full name and birth date.');
+                return;
+            }
+
+            // Show spinner
+            document.getElementById('spinner').classList.add('active');
+            document.getElementById('results').classList.remove('active');
+
+            // Simulate calculation delay
+            setTimeout(() => {
+                // Numerology
+                const lifePath = calculateLifePath(birthDate);
+                const expression = calculateExpression(fullName);
+                const soulUrge = calculateSoulUrge(fullName);
+                const personality = calculatePersonality(fullName);
+                const destiny = reduceNumber(expression + soulUrge);
+                const maturity = reduceNumber(lifePath + expression);
+
+                const numerologyHTML = `
+                    <div class="result-item">
+                        <h4>Life Path Number</h4>
+                        <p><span class="highlight">${lifePath}</span> - ${meanings[lifePath] || 'Unknown'}</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Expression Number</h4>
+                        <p><span class="highlight">${expression}</span> - ${meanings[expression] || 'Unknown'}</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Soul Urge Number</h4>
+                        <p><span class="highlight">${soulUrge}</span> - ${meanings[soulUrge] || 'Unknown'}</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Personality Number</h4>
+                        <p><span class="highlight">${personality}</span> - ${meanings[personality] || 'Unknown'}</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Destiny Number</h4>
+                        <p><span class="highlight">${destiny}</span> - ${meanings[destiny] || 'Unknown'}</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Maturity Number</h4>
+                        <p><span class="highlight">${maturity}</span> - ${meanings[maturity] || 'Unknown'}</p>
+                    </div>
+                `;
+                document.getElementById('numerologyResults').innerHTML = numerologyHTML;
+
+                // Astrology (using sample data for demo - in production would calculate from ephemeris)
+                const sunSign = "Pisces";
+                const moonSign = "Capricorn";
+                const risingSign = "Scorpio";
+
+                const sunTriad = triads[sunSign];
+                const moonTriad = triads[moonSign];
+                const risingTriad = triads[risingSign];
+
+                const astrologyHTML = `
+                    <div class="result-item">
+                        <h4>Sun in ${sunSign} (25°19')</h4>
+                        <p>Natal House: 4th/5th cusp</p>
+                        <p>Triad Activations: <span class="highlight">${sunTriad.join(', ')}</span></p>
+                        <p>Simultaneous Expression:</p>
+                        <ul style="margin-left: 1rem; color: var(--lavender);">
+                            <li>House 1 (Scorpio): Identity as deep, transformative</li>
+                            <li>House 3 (Capricorn): Communication as structured, ambitious</li>
+                            <li>House 5 (Pisces): Creativity as fluid, spiritual</li>
+                        </ul>
+                    </div>
+                    <div class="result-item">
+                        <h4>Moon in ${moonSign} (9°45')</h4>
+                        <p>Natal House: 2nd</p>
+                        <p>Triad Activations: <span class="highlight">${moonTriad.join(', ')}</span></p>
+                        <p>Simultaneous Expression:</p>
+                        <ul style="margin-left: 1rem; color: var(--lavender);">
+                            <li>House 11 (Virgo): Friend groups as service-oriented</li>
+                            <li>House 1 (Scorpio): Emotional self as controlled, intense</li>
+                            <li>House 3 (Capricorn): Daily mind as disciplined, pragmatic</li>
+                        </ul>
+                    </div>
+                    <div class="result-item">
+                        <h4>Rising in ${risingSign} (26°50')</h4>
+                        <p>Natal House: 1st</p>
+                        <p>Triad Activations: <span class="highlight">${risingTriad.join(', ')}</span></p>
+                        <p>Simultaneous Expression:</p>
+                        <ul style="margin-left: 1rem; color: var(--lavender);">
+                            <li>House 9 (Cancer): Philosophy as nurturing, protective</li>
+                            <li>House 11 (Virgo): Groups as analytical, helpful</li>
+                            <li>House 1 (Scorpio): Self as magnetic, transformative</li>
+                        </ul>
+                    </div>
+                    <div class="result-item">
+                        <h4>🔗 Overlaps (Power Zones)</h4>
+                        <p><strong>House 1:</strong> Sun + Moon + Rising converge — Your supercharged identity zone</p>
+                        <p><strong>House 3:</strong> Sun + Moon converge — Communication is your power</p>
+                        <p><strong>House 11:</strong> Moon + Rising converge — Groups and future vision activated</p>
+                    </div>
+                `;
+                document.getElementById('astrologyResults').innerHTML = astrologyHTML;
+
+                // Human Design (sample)
+                const humanDesignHTML = `
+                    <div class="result-item">
+                        <h4>Type</h4>
+                        <p><span class="highlight">Generator</span> - 37% of population</p>
+                        <p>Strategy: Wait to Respond</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Authority</h4>
+                        <p><span class="highlight">Sacral</span> - Gut response is your truth</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Profile</h4>
+                        <p><span class="highlight">3/5</span> - Martyr/Heretic</p>
+                        <p>Experiential learning through trial and error, called to universal leadership</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Definition</h4>
+                        <p><span class="highlight">Single</span> - Self-contained energy</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Incarnation Cross</h4>
+                        <p><span class="highlight">Left Angle Cross of Refinement</span></p>
+                        <p>Purpose through perfecting and elevating standards</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Defined Centers</h4>
+                        <p>Head: Open | Ajna: Defined | Throat: Defined</p>
+                        <p>G: Defined | Heart: Open | Sacral: Defined</p>
+                        <p>Spleen: Open | Solar Plexus: Defined | Root: Open</p>
+                    </div>
+                `;
+                document.getElementById('humanDesignResults').innerHTML = humanDesignHTML;
+
+                // Cross-System Synthesis
+                const synthesisHTML = `
+                    <div style="display: grid; gap: 1.5rem;">
+                        <div class="result-item">
+                            <h4>Core Identity</h4>
+                            <p>${sunSign} Sun + Generator Type + Life Path ${lifePath} = A ${meanings[lifePath].split(' - ')[1]} identity that responds to life through emotional depth and creative power.</p>
+                        </div>
+                        <div class="result-item">
+                            <h4>Life Purpose</h4>
+                            <p>Life Path ${lifePath}: ${meanings[lifePath]} | HD Authority: Sacral | Strategy: Wait to Respond. Your purpose unfolds when you trust your gut and move with rhythmic patience.</p>
+                        </div>
+                        <div class="result-item">
+                            <h4>Money Pattern</h4>
+                            <p>Jupiter in Aries (detriment) + Saturn in Pisces + Life Path 8 = Wealth through courageous innovation, disciplined imagination, and authoritative leadership. Watch for impulsive investments.</p>
+                        </div>
+                        <div class="result-item">
+                            <h4>Relationship Pattern</h4>
+                            <p>Venus in Aries (29°) + Moon in Capricorn + 3/5 Profile = Attraction to dynamic, independent partners. Emotional need for structure and respect. Trial-and-error in love leads to universal wisdom.</p>
+                        </div>
+                        <div class="result-item">
+                            <h4>Health Focus</h4>
+                            <p>Scorpio Rising governs: Reproductive system, bladder, colon, prostate. Watch for toxic buildup and emotional-stress connections. Transform through release.</p>
+                        </div>
+                        <div class="result-item">
+                            <h4>Fixed Star Influences</h4>
+                            <p>Formalhaut (4° Pisces) near your Sun: Magic, illusion, fame, potential fall. Channel through creative vision. Avoid escapist tendencies.</p>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('synthesisResults').innerHTML = synthesisHTML;
+
+                // Daily Guidance
+                const dailyHTML = `
+                    <div style="display: grid; gap: 1.5rem;">
+                        <div class="result-item">
+                            <h4>Daily Focus</h4>
+                            <p>Channel your ${sunSign} Sun through conscious action. Today favors creative expression and spiritual connection.</p>
+                        </div>
+                        <div class="result-item">
+                            <h4>Affirmation</h4>
+                            <p style="font-style: italic; color: var(--gold);">"I am ${sunSign} in my purpose and ${moonSign} in my peace. I respond with power and move with precision."</p>
+                        </div>
+                        <div class="result-item">
+                            <h4>Action Step</h4>
+                            <p>Life Path ${lifePath}: Make one bold financial or career move today. Trust your sacral response — if it's a "uh-huh," move. If it's "uh-uh," wait.</p>
+                        </div>
+                        <div class="result-item">
+                            <h4>Tarot Card of the Day</h4>
+                            <p><span class="highlight">The Moon (XVIII)</span> — Your ${sunSign} Sun card. Trust intuition over logic. What is hidden will be revealed.</p>
+                        </div>
+                        <div class="result-item">
+                            <h4>Gene Key Focus</h4>
+                            <p>Gate 25: <span class="highlight">Universal Love</span> — Shadow: Constriction | Gift: Acceptance | Siddhi: Universal Love. Breathe into your heart. Release the need to control love.</p>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('dailyGuidance').innerHTML = dailyHTML;
+
+                // Hide spinner, show results
+                document.getElementById('spinner').classList.remove('active');
+                document.getElementById('results').classList.add('active');
+
+                // Scroll to results
+                document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            }, 1500);
+        }
+
+        // Contact form
+        function sendMessage(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+
+            // In production: send to backend API
+            // For now: open email client
+            const subject = `Message from ${name} - Know Myself Inc.`;
+            const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0AMessage:%0D%0A${message}`;
+            window.location.href = `mailto:tangolee20@gmail.com?subject=${subject}&body=${body}`;
+
+            document.getElementById('contactStatus').textContent = 'Opening email client...';
+        }
+    </script>
+</body>
+</html>
